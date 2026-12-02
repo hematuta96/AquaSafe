@@ -520,7 +520,7 @@ setScanHistory((previous) => [
     formData.append("image", scanImage);
     formData.append("scanType", scanType);
 
-    const response = await fetch("http://localhost:3001/api/analyze", {
+    const response = await fetch("https://aquasafe-backend-bgq1.onrender.com/api/analyze", {
       method: "POST",
       body: formData,
     });
