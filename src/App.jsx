@@ -299,10 +299,6 @@ const filteredSuppliers = suppliers.filter((supplier) => {
   const matchesCategory =
     supplier.category === supplierCategory;
 
-  const matchesLocation =
-    selectedSupplierLocation === "All Visakhapatnam" ||
-    supplier.location === selectedSupplierLocation;
-
   const searchText = supplierSearch.toLowerCase();
 
   const matchesSearch =
@@ -310,7 +306,7 @@ const filteredSuppliers = suppliers.filter((supplier) => {
     supplier.service.toLowerCase().includes(searchText) ||
     supplier.location.toLowerCase().includes(searchText);
 
-  return matchesCategory && matchesLocation && matchesSearch;
+  return matchesCategory && matchesSearch;
 });
 
   // DASHBOARD STATISTICS
