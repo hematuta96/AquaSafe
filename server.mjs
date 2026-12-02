@@ -11,11 +11,23 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://aqua-safe-two.vercel.app",
-    process.env.FRONTEND_URL,
-  ].filter(Boolean),
+  origin: (origin, callback) => {
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    const allowed =
+      origin === "http://localhost:5173" ||
+      origin === "https://aqua-safe-two.vercel.app" ||
+      (origin.startsWith("https://aqua-safe-") &&
+       origin.endsWith(".vercel.app"));
+
+    if (allowed) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
 }));
 const upload = multer({
   storage: multer.memoryStorage(),
